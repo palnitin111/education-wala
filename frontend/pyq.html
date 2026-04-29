@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PYQ Bank - Education Wala</title>
+  <meta name="description" content="Access thousands of Previous Year Questions with detailed solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .pyq-hero { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%); color: #fff; margin-bottom: 40px; }
+    .pyq-hero h1 { margin: 0 0 10px; font-size: 2rem; }
+    .pyq-hero p { margin: 0; opacity: 0.8; }
+    
+    .pyq-filters { display: flex; gap: 16px; margin-bottom: 30px; flex-wrap: wrap; }
+    .pyq-select { padding: 12px 16px; border: 1px solid #ddd; border-radius: 8px; font-family: var(--font-body); font-size: 14px; flex: 1; min-width: 200px; outline: none; }
+    body.dark .pyq-select { background: #162032; border-color: #2a3f5a; color: #fff; }
+    
+    .pyq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .pyq-card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.2s; border: 1px solid #f0f0f0; }
+    .pyq-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); border-color: var(--saffron); }
+    body.dark .pyq-card { background: #162032; border-color: #2a3f5a; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    body.dark .pyq-card:hover { border-color: var(--saffron); }
+    
+    .pyq-tag { display: inline-block; padding: 4px 10px; background: rgba(255,98,0,0.1); color: var(--saffron); font-size: 12px; font-weight: 600; border-radius: 4px; margin-bottom: 12px; }
+    .pyq-card h3 { margin: 0 0 12px; font-size: 18px; line-height: 1.4; }
+    .pyq-meta { display: flex; gap: 16px; font-size: 13px; color: #666; margin-bottom: 20px; }
+    body.dark .pyq-meta { color: #999; }
+    .pyq-meta span { display: flex; align-items: center; gap: 4px; }
+    .pyq-meta .material-icons { font-size: 16px; }
+    
+    .pyq-actions { display: flex; gap: 12px; }
+    .pyq-actions .btn-outline { flex: 1; padding: 8px 0; text-align: center; font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="material-icons logo-icon">school</span>
+        <span class="logo-text">Education Wala</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="courses.html" class="nav-link">Courses</a>
+        <a href="pyq.html" class="nav-link active">PYQ Bank</a>
+        <a href="faculty.html" class="nav-link">Faculty</a>
+        <a href="subscription.html" class="nav-link">Subscription</a>
+      </div>
+      <div class="nav-actions">
+        <button id="darkModeToggle" class="btn-ghost" style="padding:8px;border-radius:50%;min-width:0;"><span class="material-icons">dark_mode</span></button>
+        <a href="login.html" class="btn-outline" id="navLogin">Log In</a>
+        <a href="signup.html" class="btn-primary" id="navSignup">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pyq-hero">
+    <div class="container">
+      <h1>Previous Year Questions Bank</h1>
+      <p>Master your exam with our exhaustive collection of PYQs with detailed solutions.</p>
+    </div>
+  </div>
+
+  <div class="container" style="min-height: 50vh;">
+    <div class="pyq-filters">
+      <select class="pyq-select" id="examFilter">
+        <option value="">All Exams</option>
+        <option value="JEE">IIT JEE</option>
+        <option value="UPSC">UPSC</option>
+        <option value="SSC">SSC</option>
+        <option value="CA">CA</option>
+        <option value="NDA">NDA</option>
+      </select>
+      <select class="pyq-select" id="yearFilter">
+        <option value="">All Years</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+        <option value="2019">2019</option>
+        <option value="2018">2018</option>
+      </select>
+    </div>
+
+    <div id="loadingPyq" style="text-align:center; padding: 40px; color:#888;">
+      <span class="material-icons" style="font-size:32px; animation: spin 1s linear infinite;">sync</span>
+      <p>Loading papers...</p>
+    </div>
+
+    <div class="pyq-grid" id="pyqGrid" style="display:none;">
+      <!-- Dynamic Content -->
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="material-icons logo-icon">school</span><span class="logo-text">Education Wala</span></a>
+        <p>India's leading learning platform.</p>
+      </div>
+      <div class="footer-col"><h4>Learn</h4><a href="courses.html">All Courses</a><a href="pyq.html">PYQ Bank</a></div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pyq.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

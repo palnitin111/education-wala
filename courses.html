@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Courses - Education Wala</title>
+  <meta name="description" content="Browse 124+ courses across IIT JEE, UPSC, CA, SSC, NDA and more. Find your perfect course." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="material-icons logo-icon">school</span>
+        <span class="logo-text">Education Wala</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="courses.html" class="nav-link active">Courses</a>
+        <a href="faculty.html" class="nav-link">Faculty</a>
+        <a href="index.html#exams" class="nav-link">Exams</a>
+        <a href="subscription.html" class="nav-link">Subscription</a>
+      </div>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline">Log In</a>
+        <a href="signup.html" class="btn-primary">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-hero">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="section-tag">124+ Courses</span>
+        <h1 class="page-hero-title">All Courses</h1>
+        <p class="page-hero-sub">Find the perfect course to accelerate your career.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER + COURSES -->
+  <section class="section">
+    <div class="container courses-layout">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="filter-sidebar" id="filterSidebar">
+        <div class="filter-header">
+          <h3>Filters</h3>
+          <button class="filter-clear" id="clearFilters">Clear All</button>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-toggle" id="examToggle">
+            Exam Type <span class="material-icons">expand_more</span>
+          </button>
+          <div class="filter-options open" id="examOptions">
+            <label class="filter-option"><input type="checkbox" value="jee" /> IIT JEE</label>
+            <label class="filter-option"><input type="checkbox" value="upsc" /> UPSC</label>
+            <label class="filter-option"><input type="checkbox" value="ca" /> CA</label>
+            <label class="filter-option"><input type="checkbox" value="nda" /> NDA</label>
+            <label class="filter-option"><input type="checkbox" value="ssc" /> SSC</label>
+            <label class="filter-option"><input type="checkbox" value="cbse" /> Classes 6-12</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-toggle" id="subjectToggle">
+            Subject Area <span class="material-icons">expand_more</span>
+          </button>
+          <div class="filter-options" id="subjectOptions">
+            <label class="filter-option"><input type="checkbox" value="physics" /> Physics</label>
+            <label class="filter-option"><input type="checkbox" value="chemistry" /> Chemistry</label>
+            <label class="filter-option"><input type="checkbox" value="maths" /> Mathematics</label>
+            <label class="filter-option"><input type="checkbox" value="polity" /> Polity</label>
+            <label class="filter-option"><input type="checkbox" value="history" /> History</label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <button class="filter-toggle" id="langToggle">
+            Language <span class="material-icons">expand_more</span>
+          </button>
+          <div class="filter-options" id="langOptions">
+            <label class="filter-option"><input type="checkbox" value="hindi" /> Hindi</label>
+            <label class="filter-option"><input type="checkbox" value="english" /> English</label>
+            <label class="filter-option"><input type="checkbox" value="bilingual" /> Bilingual</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- COURSES LIST -->
+      <div class="courses-main">
+        <div class="courses-topbar">
+          <span id="courseCount">Showing 9 courses</span>
+          <div class="search-box">
+            <span class="material-icons">search</span>
+            <input type="text" id="courseSearch" placeholder="Search courses..." />
+          </div>
+        </div>
+
+        <div class="courses-grid-full" id="coursesGrid">
+
+          <div class="course-card-h" data-category="upsc">
+            <div class="course-card-h-left upsc-thumb">
+              <span class="material-icons">account_balance</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge upsc-badge">UPSC</span>
+              <h3>Comprehensive Foundation Course for Civil Services</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Dr. A. K. Sharma &nbsp;•&nbsp; Ex-IAS Officer</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 180 hrs</span>
+                <span><span class="material-icons">bar_chart</span> All Levels</span>
+                <span><span class="material-icons">translate</span> Hindi + English</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹12,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="upsc">
+            <div class="course-card-h-left upsc-thumb">
+              <span class="material-icons">gavel</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge upsc-badge">UPSC</span>
+              <h3>UPPSC Prelims Crash Course - Target 2024</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Priya Singh &nbsp;•&nbsp; Polity Expert</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 80 hrs</span>
+                <span><span class="material-icons">bar_chart</span> Intermediate</span>
+                <span><span class="material-icons">translate</span> Hindi</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹4,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="ssc">
+            <div class="course-card-h-left" style="background:linear-gradient(135deg,#1e3a5f,#2d5a8e)">
+              <span class="material-icons">assignment</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge" style="background:#e3f2fd;color:#1565c0;">SSC</span>
+              <h3>Quantitative Aptitude Mastery for Tier 1 &amp; 2</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Ravi Verma &nbsp;•&nbsp; Maths Wizard</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 120 hrs</span>
+                <span><span class="material-icons">bar_chart</span> Beginner</span>
+                <span><span class="material-icons">translate</span> Bilingual</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹3,499</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="jee">
+            <div class="course-card-h-left jee-thumb">
+              <span class="material-icons">science</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge">JEE</span>
+              <h3>Arjuna JEE 2025: Complete Foundation Course</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Alakh Pandey &nbsp;•&nbsp; Physics Wallah</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 250 hrs</span>
+                <span><span class="material-icons">bar_chart</span> All Levels</span>
+                <span><span class="material-icons">translate</span> Hindi</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹2,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="ca">
+            <div class="course-card-h-left ca-thumb">
+              <span class="material-icons">calculate</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge ca-badge">CA</span>
+              <h3>CA Foundation Dec 2024: Fastrack Batch</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> CA Rahul Garg &nbsp;•&nbsp; 15+ Yrs Experience</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 150 hrs</span>
+                <span><span class="material-icons">bar_chart</span> Beginner</span>
+                <span><span class="material-icons">translate</span> English</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹4,499</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="nda">
+            <div class="course-card-h-left" style="background:linear-gradient(135deg,#4a1942,#7b2d8b)">
+              <span class="material-icons">shield</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge" style="background:#f3e5f5;color:#6a1b9a;">NDA</span>
+              <h3>NDA 2025: Mathematics &amp; General Ability Complete Course</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Maj. Arun Singh &nbsp;•&nbsp; Defense Expert</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 200 hrs</span>
+                <span><span class="material-icons">bar_chart</span> Intermediate</span>
+                <span><span class="material-icons">translate</span> Hindi + English</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹5,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="cbse">
+            <div class="course-card-h-left" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+              <span class="material-icons">school</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge" style="background:#e8f5e9;color:#1b5e20;">Class 12</span>
+              <h3>Class 12 Science Complete Batch - CBSE 2025</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Dr. Meena Rao &nbsp;•&nbsp; 20+ Yrs Experience</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 300 hrs</span>
+                <span><span class="material-icons">bar_chart</span> All Levels</span>
+                <span><span class="material-icons">translate</span> Bilingual</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹6,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="upsc">
+            <div class="course-card-h-left upsc-thumb">
+              <span class="material-icons">history_edu</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge upsc-badge">UPSC</span>
+              <h3>Modern History Master Class for IAS Prelims</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Sumit Rao &nbsp;•&nbsp; History Specialist</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 60 hrs</span>
+                <span><span class="material-icons">bar_chart</span> Beginner</span>
+                <span><span class="material-icons">translate</span> Hindi</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹1,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-card-h" data-category="jee">
+            <div class="course-card-h-left jee-thumb">
+              <span class="material-icons">biotech</span>
+            </div>
+            <div class="course-card-h-body">
+              <span class="course-badge">NEET</span>
+              <h3>NEET 2025: Biology Crash Course by Top Experts</h3>
+              <p class="course-teacher"><span class="material-icons">person</span> Dr. Priya Singh &nbsp;•&nbsp; Zoology Head</p>
+              <div class="course-meta">
+                <span><span class="material-icons">schedule</span> 100 hrs</span>
+                <span><span class="material-icons">bar_chart</span> Advanced</span>
+                <span><span class="material-icons">translate</span> English</span>
+              </div>
+              <div class="course-footer">
+                <span class="course-price">₹3,999</span>
+                <a href="signup.html" class="btn-enroll">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- load more -->
+        <div style="text-align:center;margin-top:2.5rem;">
+          <button class="btn-outline btn-lg" id="loadMore">Load More Courses</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="material-icons logo-icon">school</span>
+          <span class="logo-text">Education Wala</span>
+        </a>
+        <p>India's leading learning platform providing affordable, high-quality education to everyone.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="courses.html">All Courses</a>
+        <a href="faculty.html">Our Faculty</a>
+        <a href="subscription.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Education Wala. <em>Padho Sahi, Badho Sahi.</em></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

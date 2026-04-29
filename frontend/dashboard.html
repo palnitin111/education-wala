@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard - Education Wala</title>
+  <meta name="description" content="Track your progress, view enrolled courses, quiz history and study streak." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="material-icons logo-icon">school</span>
+        <span class="logo-text">Education Wala</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="courses.html" class="nav-link">Courses</a>
+        <a href="faculty.html" class="nav-link">Faculty</a>
+        <a href="subscription.html" class="nav-link">Subscription</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard</a>
+      </div>
+      <div class="nav-actions">
+        <button id="darkModeToggle" class="btn-ghost" style="padding:8px;border-radius:50%;min-width:0;" aria-label="Toggle dark mode">
+          <span class="material-icons">dark_mode</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD LAYOUT -->
+  <div class="dashboard-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="dash-sidebar">
+      <div class="dash-user">
+        <div class="dash-avatar" id="dashAvatar">S</div>
+        <div class="dash-user-info">
+          <h4 class="dash-user-name">Loading...</h4>
+          <p id="dashPlan" style="text-transform:capitalize;">free</p>
+        </div>
+      </div>
+
+      <nav class="dash-nav">
+        <div class="dash-nav-label">Main</div>
+        <div class="dash-nav-item active" data-section="overview">
+          <span class="material-icons">dashboard</span> Overview
+        </div>
+        <div class="dash-nav-item" data-section="courses">
+          <span class="material-icons">school</span> My Courses
+        </div>
+        <div class="dash-nav-item" data-section="quizzes">
+          <span class="material-icons">quiz</span> Quiz Results
+        </div>
+        <div class="dash-nav-item" data-section="syllabus">
+          <span class="material-icons">checklist</span> Syllabus Tracker
+        </div>
+
+        <div class="dash-nav-label">Explore</div>
+        <a class="dash-nav-item" href="courses.html">
+          <span class="material-icons">explore</span> Browse Courses
+        </a>
+        <a class="dash-nav-item" href="subscription.html">
+          <span class="material-icons">workspace_premium</span> Upgrade Plan
+        </a>
+        <a class="dash-nav-item" href="faculty.html">
+          <span class="material-icons">people</span> Our Faculty
+        </a>
+      </nav>
+
+      <div class="dash-sidebar-bottom">
+        <button onclick="window.authUtils.logout()" class="dash-nav-item" style="width:100%;background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;border-radius:0;">
+          <span class="material-icons">logout</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="dash-main">
+
+      <!-- ════ OVERVIEW SECTION ════ -->
+      <section class="dash-section active" id="overview">
+
+        <!-- Welcome Banner -->
+        <div class="dash-welcome">
+          <div>
+            <h2 id="dashGreet">Welcome back! 👋</h2>
+            <p>Keep pushing — your goal is closer than you think.</p>
+          </div>
+          <div class="streak-badge">
+            <span class="fire">🔥</span>
+            <strong id="dashStreak">0</strong>
+            <span>Day Streak</span>
+          </div>
+        </div>
+
+        <!-- Upgrade Banner (hidden by default, shown if on free plan) -->
+        <div class="sub-banner" id="upgradeBanner" style="display:none;">
+          <div>
+            <h4>🚀 Unlock Your Full Potential</h4>
+            <p>Upgrade to Pro and get live classes, PYQs, mock tests & more.</p>
+          </div>
+          <a href="subscription.html" class="btn-white">Upgrade Now →</a>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-icon orange"><span class="material-icons">schedule</span></div>
+            <div><div class="stat-val" id="statStudyHours">0h</div><div class="stat-lbl">Study Time</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><span class="material-icons">school</span></div>
+            <div><div class="stat-val" id="statEnrolled">0</div><div class="stat-lbl">Courses Enrolled</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><span class="material-icons">quiz</span></div>
+            <div><div class="stat-val" id="statQuizzes">0</div><div class="stat-lbl">Quizzes Taken</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple"><span class="material-icons">insights</span></div>
+            <div><div class="stat-val" id="statAvgScore">0%</div><div class="stat-lbl">Avg Quiz Score</div></div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <a href="courses.html" class="quick-btn">
+            <span class="material-icons">explore</span>
+            <span>Browse Courses</span>
+          </a>
+          <a href="#" class="quick-btn" onclick="document.querySelector('[data-section=quizzes]').click();return false;">
+            <span class="material-icons">quiz</span>
+            <span>Quiz Results</span>
+          </a>
+          <a href="subscription.html" class="quick-btn">
+            <span class="material-icons">workspace_premium</span>
+            <span>My Plan</span>
+          </a>
+          <a href="#" class="quick-btn" onclick="document.querySelector('[data-section=syllabus]').click();return false;">
+            <span class="material-icons">checklist</span>
+            <span>Syllabus</span>
+          </a>
+        </div>
+
+        <!-- Enrolled Courses Preview -->
+        <div class="dash-sec-header">
+          <h3><span class="material-icons">school</span> Continue Learning</h3>
+          <a href="#" onclick="document.querySelector('[data-section=courses]').click();return false;">View All →</a>
+        </div>
+        <div class="enrolled-list" id="enrolledList">
+          <!-- Rendered by dashboard.js -->
+          <div class="skeleton" style="height:80px;border-radius:12px;"></div>
+          <div class="skeleton" style="height:80px;border-radius:12px;"></div>
+        </div>
+
+        <!-- Bottom Grid: Quiz History + Streak -->
+        <div class="dash-bottom-grid">
+          <!-- Recent Quiz Results -->
+          <div class="dash-card">
+            <div class="dash-sec-header" style="margin-bottom:12px;">
+              <h3><span class="material-icons">quiz</span> Recent Quizzes</h3>
+              <a href="#" onclick="document.querySelector('[data-section=quizzes]').click();return false;">See All</a>
+            </div>
+            <table class="quiz-table">
+              <thead>
+                <tr>
+                  <th>Quiz</th>
+                  <th>Exam</th>
+                  <th>Score</th>
+                  <th>%</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="quizHistoryBody">
+                <tr><td colspan="5" style="text-align:center;color:#999;padding:20px;">No quizzes yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Study Streak -->
+          <div class="dash-card">
+            <div class="dash-sec-header" style="margin-bottom:4px;">
+              <h3><span class="material-icons">local_fire_department</span> Study Streak</h3>
+              <span style="font-size:12px;color:#888;">Last 35 days</span>
+            </div>
+            <p style="font-size:12px;color:#888;margin:0 0 8px;">🟧 = Studied &nbsp; ⬜ = Missed</p>
+            <div class="streak-grid" id="streakCalendar"></div>
+
+            <div style="margin-top:20px;">
+              <div class="dash-sec-header" style="margin-bottom:8px;">
+                <h3 style="font-size:13px;"><span class="material-icons" style="font-size:16px;">bar_chart</span> Subject Performance</h3>
+              </div>
+              <div id="subjectPerf">
+                <div class="empty-state" style="padding:16px 0;">
+                  <span class="material-icons" style="font-size:24px;">bar_chart</span>
+                  <p style="font-size:12px;">Take quizzes to see subject analysis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ════ MY COURSES SECTION ════ -->
+      <section class="dash-section" id="courses">
+        <h2 style="margin-bottom:20px;">My Courses</h2>
+        <div class="enrolled-list" id="enrolledListFull">
+          <div class="skeleton" style="height:80px;border-radius:12px;"></div>
+          <div class="skeleton" style="height:80px;border-radius:12px;"></div>
+          <div class="skeleton" style="height:80px;border-radius:12px;"></div>
+        </div>
+        <div style="text-align:center;margin-top:24px;">
+          <a href="courses.html" class="btn-primary" style="display:inline-flex;gap:8px;text-decoration:none;">
+            <span class="material-icons" style="font-size:18px;">explore</span> Explore More Courses
+          </a>
+        </div>
+      </section>
+
+      <!-- ════ QUIZ RESULTS SECTION ════ -->
+      <section class="dash-section" id="quizzes">
+        <h2 style="margin-bottom:8px;">Quiz History</h2>
+        <p style="color:#888;margin-bottom:20px;font-size:14px;">Your complete quiz attempt record with scores and performance analysis.</p>
+        <div class="dash-card">
+          <table class="quiz-table">
+            <thead>
+              <tr>
+                <th>Quiz Title</th>
+                <th>Exam</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="quizHistoryBodyFull">
+              <tr><td colspan="5" style="text-align:center;color:#999;padding:24px;">No quizzes attempted yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ════ SYLLABUS TRACKER SECTION ════ -->
+      <section class="dash-section" id="syllabus">
+        <h2 style="margin-bottom:8px;">Syllabus Tracker</h2>
+        <p style="color:#888;margin-bottom:20px;font-size:14px;">Track your topic-wise preparation. Check off topics as you complete them.</p>
+
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <button class="btn-outline" onclick="loadSyllabus('JEE')"  id="sylBtn-JEE">IIT JEE</button>
+          <button class="btn-outline" onclick="loadSyllabus('UPSC')" id="sylBtn-UPSC">UPSC</button>
+          <button class="btn-outline" onclick="loadSyllabus('SSC')"  id="sylBtn-SSC">SSC</button>
+          <button class="btn-outline" onclick="loadSyllabus('NDA')"  id="sylBtn-NDA">NDA</button>
+        </div>
+
+        <div id="syllabusContent">
+          <div class="empty-state">
+            <span class="material-icons">checklist</span>
+            <p>Select an exam to view your syllabus tracker.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" style="position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // ── Sync courses section ──────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mirror enrolled list into full courses section
+      const observer = new MutationObserver(() => {
+        const src = document.getElementById('enrolledList');
+        const dst = document.getElementById('enrolledListFull');
+        if (src && dst && src.innerHTML) dst.innerHTML = src.innerHTML;
+      });
+      const enrolledList = document.getElementById('enrolledList');
+      if (enrolledList) observer.observe(enrolledList, { childList: true, subtree: true });
+
+      // Mirror quiz history
+      const quizObs = new MutationObserver(() => {
+        const src = document.getElementById('quizHistoryBody');
+        const dst = document.getElementById('quizHistoryBodyFull');
+        if (src && dst) dst.innerHTML = src.innerHTML;
+      });
+      const quizBody = document.getElementById('quizHistoryBody');
+      if (quizBody) quizObs.observe(quizBody, { childList: true, subtree: true });
+    });
+
+    // ── Syllabus Loader ───────────────────────────
+    let activeSylBtn = null;
+
+    window.loadSyllabus = async (examType) => {
+      // Update active button
+      document.querySelectorAll('[id^="sylBtn-"]').forEach(b => b.classList.remove('btn-primary'));
+      const btn = document.getElementById(`sylBtn-${examType}`);
+      if (btn) btn.classList.add('btn-primary');
+      activeSylBtn = examType;
+
+      const content = document.getElementById('syllabusContent');
+      content.innerHTML = '<div class="skeleton" style="height:300px;border-radius:12px;"></div>';
+
+      try {
+        const res = await window.api.syllabusAPI.get(examType);
+        const syllabus = res.data;
+
+        if (!syllabus.sections?.length) {
+          content.innerHTML = `<div class="empty-state"><span class="material-icons">info</span><p>No syllabus data available.</p></div>`;
+          return;
+        }
+
+        content.innerHTML = syllabus.sections.map((sec, si) => {
+          const done  = sec.topics.filter(t => t.completed).length;
+          const total = sec.topics.length;
+          const pct   = total ? Math.round((done / total) * 100) : 0;
+
+          return `
+            <div class="dash-card" style="margin-bottom:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h4 style="margin:0;font-size:15px;">${sec.title}</h4>
+                <span style="font-size:13px;color:#888;">${done}/${total} topics &nbsp; <strong style="color:var(--saffron);">${pct}%</strong></span>
+              </div>
+              <div class="progress-bar-wrap" style="margin-bottom:14px;">
+                <div class="progress-bar-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="syl-topic-grid">
+                ${sec.topics.map((t, ti) => `
+                  <label class="syl-topic-label ${t.completed ? 'completed' : ''}">
+                    <input type="checkbox" ${t.completed ? 'checked' : ''}
+                      onchange="toggleTopic('${examType}', ${si}, ${ti}, this.checked)" />
+                    <span class="topic-name">${t.name}</span>
+                    ${t.importance === 'High' ? '<span class="topic-badge high">High</span>' : ''}
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        content.innerHTML = `<div class="empty-state"><span class="material-icons">error</span><p>Failed to load syllabus. Please login and try again.</p></div>`;
+      }
+    };
+
+    window.toggleTopic = async (examType, sectionIndex, topicIndex, completed) => {
+      try {
+        await window.api.syllabusAPI.update({ examType, sectionIndex, topicIndex, completed });
+        // Debounce reload for UX
+        clearTimeout(window._sylReloadTimer);
+        window._sylReloadTimer = setTimeout(() => loadSyllabus(examType), 1200);
+      } catch (err) {
+        console.error('Failed to update syllabus:', err);
+      }
+    };
+  </script>
+</body>
+</html>

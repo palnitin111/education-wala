@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Plans - Education Wala</title>
+  <meta name="description" content="Choose the plan that fits your goals. Get unlimited access to 50+ courses, test series, and premium features." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="material-icons logo-icon">school</span>
+        <span class="logo-text">Education Wala</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="courses.html" class="nav-link">Courses</a>
+        <a href="faculty.html" class="nav-link">Faculty</a>
+        <a href="index.html#exams" class="nav-link">Exams</a>
+        <a href="subscription.html" class="nav-link active">Subscription</a>
+      </div>
+      <div class="nav-actions">
+        <button id="darkModeToggle" class="btn-ghost" style="padding:8px;border-radius:50%;min-width:0;" aria-label="Toggle dark mode">
+          <span class="material-icons">dark_mode</span>
+        </button>
+        <a href="login.html" class="btn-outline">Log In</a>
+        <a href="signup.html" class="btn-primary">Sign Up</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="page-hero">
+    <div class="hero-bg-orb orb1"></div>
+    <div class="container">
+      <div class="page-hero-content" style="text-align:center;">
+        <span class="section-tag">Simple Pricing</span>
+        <h1 class="page-hero-title">Choose Your Plan</h1>
+        <p class="page-hero-sub" style="max-width:600px;margin:0 auto;">Upgrade anytime and get unlimited access to top educators, live classes, and comprehensive study materials.</p>
+        <div class="billing-toggle">
+          <span class="billing-label active" id="monthlyLabel">Monthly</span>
+          <button class="toggle-btn" id="billingToggle" role="switch" aria-checked="false">
+            <span class="toggle-knob"></span>
+          </button>
+          <span class="billing-label" id="yearlyLabel">Yearly <span class="save-badge">Save 40%</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="plans-grid" id="plansGrid">
+        <div class="plan-card" id="plan-basic">
+          <div class="plan-header">
+            <span class="plan-icon"><span class="material-icons">bolt</span></span>
+            <h3>BASIC</h3>
+            <p>Essential tools to get started on your preparation.</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-amount" data-monthly="₹499" data-yearly="₹2,999">₹499</span>
+            <span class="price-period">/month</span>
+          </div>
+          <a href="signup.html" class="btn-outline plan-btn" id="basicPlan">Get Started</a>
+          <ul class="plan-features">
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Access to Live Classes</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Basic Study Material</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Community Support</li>
+            <li class="feature-no"><span class="material-icons">cancel</span> AI Performance Reports</li>
+            <li class="feature-no"><span class="material-icons">cancel</span> 1-on-1 Mentorship</li>
+            <li class="feature-no"><span class="material-icons">cancel</span> Offline Downloads</li>
+          </ul>
+        </div>
+
+        <div class="plan-card plan-featured" id="plan-pro">
+          <div class="plan-popular-label">Most Popular</div>
+          <div class="plan-header">
+            <span class="plan-icon pro-icon"><span class="material-icons">workspace_premium</span></span>
+            <h3>PRO</h3>
+            <p>Everything you need for a comprehensive preparation strategy.</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-amount" data-monthly="₹999" data-yearly="₹5,999">₹999</span>
+            <span class="price-period">/month</span>
+          </div>
+          <a href="signup.html" class="btn-primary plan-btn" id="proPlan">Get Started</a>
+          <ul class="plan-features">
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Everything in Basic</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Personalized AI Reports</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Offline Downloads</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Doubt Resolution (24hrs)</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> 10,000+ Mock Tests &amp; PYQs</li>
+            <li class="feature-no"><span class="material-icons">cancel</span> 1-on-1 Mentorship</li>
+          </ul>
+        </div>
+
+        <div class="plan-card" id="plan-elite">
+          <div class="plan-header">
+            <span class="plan-icon elite-icon"><span class="material-icons">military_tech</span></span>
+            <h3>ELITE</h3>
+            <p>The ultimate package for top achievers with personalized guidance.</p>
+          </div>
+          <div class="plan-price">
+            <span class="price-amount" data-monthly="₹1,999" data-yearly="₹11,999">₹1,999</span>
+            <span class="price-period">/month</span>
+          </div>
+          <a href="signup.html" class="btn-outline plan-btn elite-btn" id="elitePlan">Get Started</a>
+          <ul class="plan-features">
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Everything in Pro</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> 1-on-1 Mentorship</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Instant Doubt Resolution</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Printed Study Material</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Exclusive Mock Interviews</li>
+            <li class="feature-yes"><span class="material-icons">check_circle</span> Dedicated Mentor</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section" style="margin-top:4rem;">
+        <div class="section-header" style="text-align:center;">
+          <span class="section-tag">Got Questions?</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" id="faq1">Can I switch plans anytime? <span class="material-icons">expand_more</span></button>
+            <div class="faq-a">Yes! You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq2">Is there a free trial? <span class="material-icons">expand_more</span></button>
+            <div class="faq-a">Yes, we offer a 7-day free trial for the Pro plan. No credit card required to start.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq3">What payment methods are accepted? <span class="material-icons">expand_more</span></button>
+            <div class="faq-a">We accept UPI, Net Banking, Credit/Debit cards (Visa, Mastercard, RuPay), and EMI options through major banks.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" id="faq4">Can I access courses on mobile? <span class="material-icons">expand_more</span></button>
+            <div class="faq-a">Absolutely! Education Wala works on all devices. Our Android and iOS apps are also available.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="material-icons logo-icon">school</span>
+          <span class="logo-text">Education Wala</span>
+        </a>
+        <p>India's leading learning platform providing affordable, high-quality education to everyone.</p>
+      </div>
+      <div class="footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Careers</a><a href="#">Contact Us</a></div>
+      <div class="footer-col"><h4>Learn</h4><a href="courses.html">All Courses</a><a href="faculty.html">Our Faculty</a><a href="subscription.html">Pricing</a></div>
+      <div class="footer-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Education Wala. <em>Padho Sahi, Badho Sahi.</em></p></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/subscription.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
